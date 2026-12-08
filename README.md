@@ -83,7 +83,7 @@ controller's endpoints and FIFO, and a configuration that does not fit fails
   tested on hardware in `sketch.yaml`. Which other core versions build each
   example is published per library version in [`docs/`](docs/) as
   `COMPATIBILITY.<version>.md`, and the Flash and RAM cost of each class per
-  release in `docs/FOOTPRINT.md`.
+  release in [`docs/FOOTPRINT.md`](docs/FOOTPRINT.md).
 - ESP32-S3 and ESP32-S2: set **Tools > USB Mode** to **USB-OTG (TinyUSB)**
   (`USBMode=default`); the ESP32-S3 default is Hardware CDC and JTAG.
 - ESP32-P4: choose the chip revision in **Tools > Chip Variant**: v1.x is
