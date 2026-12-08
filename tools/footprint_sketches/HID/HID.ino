@@ -10,6 +10,6 @@ void setup()
 
 void loop()
 {
-  if (device.ready()) keyboard.write('a');
+  if (device.ready()) keyboard.write("a");
   delay(1);
 }
