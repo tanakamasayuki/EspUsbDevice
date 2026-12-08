@@ -73,7 +73,9 @@ class の一覧：
 
 ## 必要なもの
 
-- Arduino-ESP32 3 系か 4 系。ESP32-S31 は 4 系が要ります。試した版は、例の `sketch.yaml` で固定しています。
+- Arduino-ESP32 3 系か 4 系。ESP32-S31 は 4 系が要ります。実機で試した版は、例の `sketch.yaml` で固定しています。
+  ほかの Core の版で例が build できるかは、ライブラリの版ごとに [`docs/`](docs/) の `COMPATIBILITY.<版>.md` に、
+  class ごとの Flash と RAM の大きさはリリースごとに `docs/FOOTPRINT.md` に載せています。
 - ESP32-S3 と ESP32-S2：**ツール > USB Mode** を **USB-OTG (TinyUSB)**（`USBMode=default`）にします。
   ESP32-S3 の既定は Hardware CDC and JTAG です。
 - ESP32-P4：**ツール > Chip Variant** で revision を選びます。v1.x は `prev3`、v3.1 以降（P4X）は `postv3` です。

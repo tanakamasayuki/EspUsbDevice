@@ -157,3 +157,6 @@ GitHub の Actions → Release → Run workflow で、`version_level` を選ん�
 - `release` branch の examples が版指定の参照になっている。
 - 最終の差分に、build の出力、cache、手元の profile だけの変更が入っていない。
 - Arduino Library Manager に新しい版が出たら、別の環境で install して代表の example を build する。
+- GitHub の Actions で、次の 2 つを手動で実行する（Run workflow）。どちらも結果を `docs/` に commit する。
+  - **Core Compatibility Matrix**（`version-matrix.yml`）：`lib_version` に `v<版>`、`core_versions` に `auto` を入れる。3.2.0 以降に出た Core の各版で代表の example を build し、`docs/COMPATIBILITY.<版>.md` を作る。表の ★ の列が、examples の `sketch.yaml` で固定して実機で試した版で、ほかの列は build の結果だけ。
+  - **Library Footprint Matrix**（`footprint-matrix.yml`）：`library_versions` に `auto` を入れる。固定の計測用 sketch（`tools/footprint_sketches/`）を v3 の各リリースで build し、Flash と static RAM を `docs/FOOTPRINT.md` と `docs/footprint.json` に書く。Core は代表の example が固定している版を使う。
