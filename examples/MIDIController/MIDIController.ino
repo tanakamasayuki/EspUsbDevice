@@ -12,6 +12,9 @@ constexpr uint8_t MIDI_CC_CUTOFF = 74;
 #if defined(CONFIG_IDF_TARGET_ESP32P4)
 constexpr int CONTROLLER_PIN = 16;  // ADC1 channel 0 on ESP32-P4
 constexpr int BUTTON_PIN = 35;      // BOOT button on many ESP32-P4 boards
+#elif defined(CONFIG_IDF_TARGET_ESP32S31)
+constexpr int CONTROLLER_PIN = A0;  // GPIO42 on ESP32-S31
+constexpr int BUTTON_PIN = 61;      // BOOT (strapping pin GPIO61) on ESP32-S31
 #else
 constexpr int CONTROLLER_PIN = 5;
 constexpr int BUTTON_PIN = 0;       // BOOT button on most ESP32-S2/S3 boards

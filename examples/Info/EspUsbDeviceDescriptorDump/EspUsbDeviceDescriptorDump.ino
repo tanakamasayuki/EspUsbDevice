@@ -179,6 +179,10 @@ void dumpEndpointBudget() {
   const bool fullSpeed = controller == EspUsbController::FullSpeed;
   const char *name = fullSpeed ? "P4 full-speed port" : "P4 high-speed port";
   const uint8_t limitNumber = fullSpeed ? 6 : 15, limitIn = fullSpeed ? 4 : 7;
+#elif defined(CONFIG_IDF_TARGET_ESP32S31)
+  (void)controller;
+  const char *name = "S31 high-speed port";
+  const uint8_t limitNumber = 15, limitIn = 7;
 #else
   (void)controller;
   const char *name = "S2/S3 full-speed";

@@ -50,6 +50,7 @@ arduino-cli upload  --profile esp32s3 --port <書込み用のport> examples/Seri
 | `esp32s2` | ESP32-S2 | 既定 |
 | `esp32p4` | ESP32-P4（旧revision v1.x） | `ChipVariant=prev3` |
 | `esp32p4x` | ESP32-P4X（revision v3.x） | `ChipVariant=postv3` |
+| `esp32s31` | ESP32-S31 | `USBMode=default`（USB-OTG (TinyUSB)）、`CDCOnBoot=default` |
 
 4. Arduino IDEで手で設定する場合は、上と同じにします。S3では `USB Mode` を「USB-OTG (TinyUSB)」にし、`USB CDC On Boot` などのOn Boot設定は無効のままにします。
 5. 知っている書込み経路でuploadし、スケッチの `Serial.begin()` と同じ速度でログを開きます。

@@ -17,6 +17,8 @@ const char *targetName() {
   return "ESP32-S3";
 #elif defined(CONFIG_IDF_TARGET_ESP32P4)
   return "ESP32-P4";
+#elif defined(CONFIG_IDF_TARGET_ESP32S31)
+  return "ESP32-S31";
 #else
   return "unsupported-target";
 #endif
@@ -30,11 +32,13 @@ const char *controllerName(EspUsbController controller) {
   }
 }
 
-// Auto picks the high-speed port when the SoC has one (P4), else full speed.
+// Auto picks the high-speed port when the SoC has one (P4, S31), else full speed.
 const char *resolvedControllerName(EspUsbController controller) {
   if (controller != EspUsbController::Auto) return controllerName(controller);
 #if defined(CONFIG_IDF_TARGET_ESP32P4)
   return "HighSpeed (Auto on P4)";
+#elif defined(CONFIG_IDF_TARGET_ESP32S31)
+  return "HighSpeed (Auto on S31)";
 #else
   return "FullSpeed (Auto)";
 #endif
@@ -58,6 +62,10 @@ void printChecklist() {
   Serial.println("  4. P4 port    - HighSpeed uses the HS port and its UTMI PHY;");
   Serial.println("                  FullSpeed uses the FS port (GPIO26/27 by default).");
   Serial.println("                  Set config.controller to match the connector you used.");
+#elif defined(CONFIG_IDF_TARGET_ESP32S31)
+  Serial.println("  4. S31 port   - the only OTG port is high speed, on its UTMI PHY;");
+  Serial.println("                  FullSpeed is not available. USB Serial/JTAG");
+  Serial.println("                  (GPIO33/34) is a different connector.");
 #else
   Serial.println("  4. Power      - is the board powered? A bus-powered board that lost");
   Serial.println("                  VBUS when you moved the cable is not running at all.");

@@ -30,5 +30,12 @@ profiles:
         platform_index_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
     libraries:
       - dir: ../../
+  esp32s31:
+    fqbn: esp32:esp32:esp32s31:USBMode=default,CDCOnBoot=default
+    platforms:
+      - platform: esp32:esp32 (4.0.0)
+        platform_index_url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+    libraries:
+      - dir: ../../
 
 default_profile: esp32s3

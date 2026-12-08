@@ -7,8 +7,8 @@ EspUsbDevice device;
 EspUsbDeviceCdcSerial consolePort(device, "Console");
 EspUsbDeviceCdcSerial dataPort(device, "Data Link");
 // Each CDC port uses two IN endpoints. S2/S3 and the P4 full-speed controller
-// have four, so two ports; the P4 high-speed controller (Auto) has seven.
-#if defined(CONFIG_IDF_TARGET_ESP32P4)
+// have four, so two ports; the P4 and S31 high-speed controller (Auto) has seven.
+#if defined(CONFIG_IDF_TARGET_ESP32P4) || defined(CONFIG_IDF_TARGET_ESP32S31)
 #define SERIAL_MULTI_HAS_THIRD_PORT 1
 EspUsbDeviceCdcSerial telemetryPort(device, "Telemetry");
 #else

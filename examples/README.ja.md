@@ -16,6 +16,7 @@
 | `esp32s2` | ESP32-S2 |
 | `esp32p4` | ESP32-P4 revision v1.x（`ChipVariant=prev3`） |
 | `esp32p4x` | ESP32-P4 revision v3.1 以降の「P4X」（`ChipVariant=postv3`） |
+| `esp32s31` | ESP32-S31。USB Mode は「USB-OTG (TinyUSB)」（`USBMode=default`）。Arduino-ESP32 4 系が要る |
 
 ```sh
 arduino-cli compile --profile esp32s3 examples/Serial
