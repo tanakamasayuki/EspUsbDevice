@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "core_version": "4.0.0",
-  "probe_revision": "sha256:059f0609820f6efbf03ee83df20ededfe7200fa09b20d46dd6ca10e5ae8342b9",
+  "probe_revision": "sha256:fd5cfd78b87d02603994d2b69387bac2fa0cd93a90c1f8dececb2e338ba798f0",
   "targets": [
     "esp32s3",
     "esp32s2",
@@ -42,11 +42,25 @@
       "library_version": "3.0.0",
       "target": "esp32p4",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-2z_vt3_h/build-work/v3.0.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32p4/v3.0.0/HID/compile.log"
+        "log": "esp32p4/v3.0.0/HID/compile.log",
+        "elf": "esp32p4/v3.0.0/HID/HID.ino.elf",
+        "elf_bytes": 9377916,
+        "sections": {},
+        "map": "esp32p4/v3.0.0/HID/HID.ino.map",
+        "map_bytes": 6311093,
+        "bin": "esp32p4/v3.0.0/HID/HID.ino.bin",
+        "bin_bytes": 379456
       },
+      "program_bytes": 378706,
+      "program_percent": 28,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 21720,
+      "static_ram_percent": 6,
+      "static_ram_remaining_bytes": 305960,
+      "static_ram_max_bytes": 327680,
       "library_commit": "92688e06e36ff566df09343e5ab05e7a78742c49"
     },
     {
@@ -325,11 +339,25 @@
       "library_version": "3.1.0",
       "target": "esp32p4",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-2z_vt3_h/build-work/v3.1.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32p4/v3.1.0/HID/compile.log"
+        "log": "esp32p4/v3.1.0/HID/compile.log",
+        "elf": "esp32p4/v3.1.0/HID/HID.ino.elf",
+        "elf_bytes": 9380760,
+        "sections": {},
+        "map": "esp32p4/v3.1.0/HID/HID.ino.map",
+        "map_bytes": 6312877,
+        "bin": "esp32p4/v3.1.0/HID/HID.ino.bin",
+        "bin_bytes": 379728
       },
+      "program_bytes": 378982,
+      "program_percent": 28,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 21720,
+      "static_ram_percent": 6,
+      "static_ram_remaining_bytes": 305960,
+      "static_ram_max_bytes": 327680,
       "library_commit": "faf79ca46faa9303a0842acacd291e258af70da8"
     },
     {
@@ -608,11 +636,25 @@
       "library_version": "3.2.0",
       "target": "esp32p4",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-2z_vt3_h/build-work/v3.2.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32p4/v3.2.0/HID/compile.log"
+        "log": "esp32p4/v3.2.0/HID/compile.log",
+        "elf": "esp32p4/v3.2.0/HID/HID.ino.elf",
+        "elf_bytes": 9383648,
+        "sections": {},
+        "map": "esp32p4/v3.2.0/HID/HID.ino.map",
+        "map_bytes": 6316209,
+        "bin": "esp32p4/v3.2.0/HID/HID.ino.bin",
+        "bin_bytes": 380160
       },
+      "program_bytes": 379408,
+      "program_percent": 28,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 21720,
+      "static_ram_percent": 6,
+      "static_ram_remaining_bytes": 305960,
+      "static_ram_max_bytes": 327680,
       "library_commit": "4169a42a5825994175035068c21a1eeb755e2517"
     },
     {
@@ -891,11 +933,25 @@
       "library_version": "3.3.0",
       "target": "esp32p4",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-2z_vt3_h/build-work/v3.3.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32p4/v3.3.0/HID/compile.log"
+        "log": "esp32p4/v3.3.0/HID/compile.log",
+        "elf": "esp32p4/v3.3.0/HID/HID.ino.elf",
+        "elf_bytes": 9390832,
+        "sections": {},
+        "map": "esp32p4/v3.3.0/HID/HID.ino.map",
+        "map_bytes": 6319240,
+        "bin": "esp32p4/v3.3.0/HID/HID.ino.bin",
+        "bin_bytes": 380400
       },
+      "program_bytes": 379650,
+      "program_percent": 28,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 21720,
+      "static_ram_percent": 6,
+      "static_ram_remaining_bytes": 305960,
+      "static_ram_max_bytes": 327680,
       "library_commit": "1b96886f5842f2e2cf19dd4a2d31afee7e742550"
     },
     {
@@ -1174,11 +1230,25 @@
       "library_version": "3.4.0",
       "target": "esp32p4",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-2z_vt3_h/build-work/v3.4.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32p4/v3.4.0/HID/compile.log"
+        "log": "esp32p4/v3.4.0/HID/compile.log",
+        "elf": "esp32p4/v3.4.0/HID/HID.ino.elf",
+        "elf_bytes": 9388716,
+        "sections": {},
+        "map": "esp32p4/v3.4.0/HID/HID.ino.map",
+        "map_bytes": 6319452,
+        "bin": "esp32p4/v3.4.0/HID/HID.ino.bin",
+        "bin_bytes": 380400
       },
+      "program_bytes": 379660,
+      "program_percent": 28,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 21720,
+      "static_ram_percent": 6,
+      "static_ram_remaining_bytes": 305960,
+      "static_ram_max_bytes": 327680,
       "library_commit": "b96ab86528036105eff4c058fb449975279f9400"
     },
     {
@@ -1457,11 +1527,25 @@
       "library_version": "3.0.0",
       "target": "esp32s2",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-wycs68p_/build-work/v3.0.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32s2/v3.0.0/HID/compile.log"
+        "log": "esp32s2/v3.0.0/HID/compile.log",
+        "elf": "esp32s2/v3.0.0/HID/HID.ino.elf",
+        "elf_bytes": 6656752,
+        "sections": {},
+        "map": "esp32s2/v3.0.0/HID/HID.ino.map",
+        "map_bytes": 7077491,
+        "bin": "esp32s2/v3.0.0/HID/HID.ino.bin",
+        "bin_bytes": 288784
       },
+      "program_bytes": 279109,
+      "program_percent": 21,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 17244,
+      "static_ram_percent": 5,
+      "static_ram_remaining_bytes": 310436,
+      "static_ram_max_bytes": 327680,
       "library_commit": "92688e06e36ff566df09343e5ab05e7a78742c49"
     },
     {
@@ -1740,11 +1824,25 @@
       "library_version": "3.1.0",
       "target": "esp32s2",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-wycs68p_/build-work/v3.1.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32s2/v3.1.0/HID/compile.log"
+        "log": "esp32s2/v3.1.0/HID/compile.log",
+        "elf": "esp32s2/v3.1.0/HID/HID.ino.elf",
+        "elf_bytes": 6660152,
+        "sections": {},
+        "map": "esp32s2/v3.1.0/HID/HID.ino.map",
+        "map_bytes": 7080006,
+        "bin": "esp32s2/v3.1.0/HID/HID.ino.bin",
+        "bin_bytes": 289040
       },
+      "program_bytes": 279405,
+      "program_percent": 21,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 17244,
+      "static_ram_percent": 5,
+      "static_ram_remaining_bytes": 310436,
+      "static_ram_max_bytes": 327680,
       "library_commit": "faf79ca46faa9303a0842acacd291e258af70da8"
     },
     {
@@ -2023,11 +2121,25 @@
       "library_version": "3.2.0",
       "target": "esp32s2",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-wycs68p_/build-work/v3.2.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32s2/v3.2.0/HID/compile.log"
+        "log": "esp32s2/v3.2.0/HID/compile.log",
+        "elf": "esp32s2/v3.2.0/HID/HID.ino.elf",
+        "elf_bytes": 6663172,
+        "sections": {},
+        "map": "esp32s2/v3.2.0/HID/HID.ino.map",
+        "map_bytes": 7084823,
+        "bin": "esp32s2/v3.2.0/HID/HID.ino.bin",
+        "bin_bytes": 289248
       },
+      "program_bytes": 279653,
+      "program_percent": 21,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 17260,
+      "static_ram_percent": 5,
+      "static_ram_remaining_bytes": 310420,
+      "static_ram_max_bytes": 327680,
       "library_commit": "4169a42a5825994175035068c21a1eeb755e2517"
     },
     {
@@ -2306,11 +2418,25 @@
       "library_version": "3.3.0",
       "target": "esp32s2",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-wycs68p_/build-work/v3.3.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32s2/v3.3.0/HID/compile.log"
+        "log": "esp32s2/v3.3.0/HID/compile.log",
+        "elf": "esp32s2/v3.3.0/HID/HID.ino.elf",
+        "elf_bytes": 6666404,
+        "sections": {},
+        "map": "esp32s2/v3.3.0/HID/HID.ino.map",
+        "map_bytes": 7089470,
+        "bin": "esp32s2/v3.3.0/HID/HID.ino.bin",
+        "bin_bytes": 289440
       },
+      "program_bytes": 279849,
+      "program_percent": 21,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 17260,
+      "static_ram_percent": 5,
+      "static_ram_remaining_bytes": 310420,
+      "static_ram_max_bytes": 327680,
       "library_commit": "1b96886f5842f2e2cf19dd4a2d31afee7e742550"
     },
     {
@@ -2589,11 +2715,25 @@
       "library_version": "3.4.0",
       "target": "esp32s2",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-wycs68p_/build-work/v3.4.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32s2/v3.4.0/HID/compile.log"
+        "log": "esp32s2/v3.4.0/HID/compile.log",
+        "elf": "esp32s2/v3.4.0/HID/HID.ino.elf",
+        "elf_bytes": 6663464,
+        "sections": {},
+        "map": "esp32s2/v3.4.0/HID/HID.ino.map",
+        "map_bytes": 7089730,
+        "bin": "esp32s2/v3.4.0/HID/HID.ino.bin",
+        "bin_bytes": 289392
       },
+      "program_bytes": 279801,
+      "program_percent": 21,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 17260,
+      "static_ram_percent": 5,
+      "static_ram_remaining_bytes": 310420,
+      "static_ram_max_bytes": 327680,
       "library_commit": "b96ab86528036105eff4c058fb449975279f9400"
     },
     {
@@ -2872,11 +3012,25 @@
       "library_version": "3.0.0",
       "target": "esp32s3",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-8k70c_7p/build-work/v3.0.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32s3/v3.0.0/HID/compile.log"
+        "log": "esp32s3/v3.0.0/HID/compile.log",
+        "elf": "esp32s3/v3.0.0/HID/HID.ino.elf",
+        "elf_bytes": 7521796,
+        "sections": {},
+        "map": "esp32s3/v3.0.0/HID/HID.ino.map",
+        "map_bytes": 9123295,
+        "bin": "esp32s3/v3.0.0/HID/HID.ino.bin",
+        "bin_bytes": 315472
       },
+      "program_bytes": 315317,
+      "program_percent": 24,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 22128,
+      "static_ram_percent": 6,
+      "static_ram_remaining_bytes": 305552,
+      "static_ram_max_bytes": 327680,
       "library_commit": "92688e06e36ff566df09343e5ab05e7a78742c49"
     },
     {
@@ -3155,11 +3309,25 @@
       "library_version": "3.1.0",
       "target": "esp32s3",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-8k70c_7p/build-work/v3.1.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32s3/v3.1.0/HID/compile.log"
+        "log": "esp32s3/v3.1.0/HID/compile.log",
+        "elf": "esp32s3/v3.1.0/HID/HID.ino.elf",
+        "elf_bytes": 7525244,
+        "sections": {},
+        "map": "esp32s3/v3.1.0/HID/HID.ino.map",
+        "map_bytes": 9125771,
+        "bin": "esp32s3/v3.1.0/HID/HID.ino.bin",
+        "bin_bytes": 315776
       },
+      "program_bytes": 315617,
+      "program_percent": 24,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 22128,
+      "static_ram_percent": 6,
+      "static_ram_remaining_bytes": 305552,
+      "static_ram_max_bytes": 327680,
       "library_commit": "faf79ca46faa9303a0842acacd291e258af70da8"
     },
     {
@@ -3438,11 +3606,25 @@
       "library_version": "3.2.0",
       "target": "esp32s3",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-8k70c_7p/build-work/v3.2.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32s3/v3.2.0/HID/compile.log"
+        "log": "esp32s3/v3.2.0/HID/compile.log",
+        "elf": "esp32s3/v3.2.0/HID/HID.ino.elf",
+        "elf_bytes": 7528280,
+        "sections": {},
+        "map": "esp32s3/v3.2.0/HID/HID.ino.map",
+        "map_bytes": 9130588,
+        "bin": "esp32s3/v3.2.0/HID/HID.ino.bin",
+        "bin_bytes": 316016
       },
+      "program_bytes": 315861,
+      "program_percent": 24,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 22128,
+      "static_ram_percent": 6,
+      "static_ram_remaining_bytes": 305552,
+      "static_ram_max_bytes": 327680,
       "library_commit": "4169a42a5825994175035068c21a1eeb755e2517"
     },
     {
@@ -3721,11 +3903,25 @@
       "library_version": "3.3.0",
       "target": "esp32s3",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-8k70c_7p/build-work/v3.3.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32s3/v3.3.0/HID/compile.log"
+        "log": "esp32s3/v3.3.0/HID/compile.log",
+        "elf": "esp32s3/v3.3.0/HID/HID.ino.elf",
+        "elf_bytes": 7531520,
+        "sections": {},
+        "map": "esp32s3/v3.3.0/HID/HID.ino.map",
+        "map_bytes": 9135257,
+        "bin": "esp32s3/v3.3.0/HID/HID.ino.bin",
+        "bin_bytes": 316208
       },
+      "program_bytes": 316061,
+      "program_percent": 24,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 22128,
+      "static_ram_percent": 6,
+      "static_ram_remaining_bytes": 305552,
+      "static_ram_max_bytes": 327680,
       "library_commit": "1b96886f5842f2e2cf19dd4a2d31afee7e742550"
     },
     {
@@ -4004,11 +4200,25 @@
       "library_version": "3.4.0",
       "target": "esp32s3",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-8k70c_7p/build-work/v3.4.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32s3/v3.4.0/HID/compile.log"
+        "log": "esp32s3/v3.4.0/HID/compile.log",
+        "elf": "esp32s3/v3.4.0/HID/HID.ino.elf",
+        "elf_bytes": 7528684,
+        "sections": {},
+        "map": "esp32s3/v3.4.0/HID/HID.ino.map",
+        "map_bytes": 9135673,
+        "bin": "esp32s3/v3.4.0/HID/HID.ino.bin",
+        "bin_bytes": 316176
       },
+      "program_bytes": 316017,
+      "program_percent": 24,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 22128,
+      "static_ram_percent": 6,
+      "static_ram_remaining_bytes": 305552,
+      "static_ram_max_bytes": 327680,
       "library_commit": "b96ab86528036105eff4c058fb449975279f9400"
     },
     {
@@ -4727,11 +4937,25 @@
       "library_version": "3.4.0",
       "target": "esp32s31",
       "core_version": "4.0.0",
-      "state": "fail",
-      "note": "/tmp/espusbdevice-footprint-hm0r7nza/build-work/v3.4.0/probe/HID/HID.ino:13:38: error: invalid conversion from 'char' to 'const char*' [-fpermissive]",
+      "state": "pass",
+      "note": "",
       "artifacts": {
-        "log": "esp32s31/v3.4.0/HID/compile.log"
+        "log": "esp32s31/v3.4.0/HID/compile.log",
+        "elf": "esp32s31/v3.4.0/HID/HID.ino.elf",
+        "elf_bytes": 9368928,
+        "sections": {},
+        "map": "esp32s31/v3.4.0/HID/HID.ino.map",
+        "map_bytes": 8886405,
+        "bin": "esp32s31/v3.4.0/HID/HID.ino.bin",
+        "bin_bytes": 344896
       },
+      "program_bytes": 344788,
+      "program_percent": 26,
+      "program_max_bytes": 1310720,
+      "static_ram_bytes": 23456,
+      "static_ram_percent": 7,
+      "static_ram_remaining_bytes": 304224,
+      "static_ram_max_bytes": 327680,
       "library_commit": "b96ab86528036105eff4c058fb449975279f9400"
     },
     {
