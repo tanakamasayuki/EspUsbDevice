@@ -26,6 +26,13 @@ import tempfile
 import time
 
 
+def english_cli_env() -> dict:
+    """arduino-cli localizes its messages; the parsers here match the English text."""
+    env = dict(os.environ)
+    env.update({"LANG": "C", "LC_ALL": "C", "ARDUINO_LOCALE": "en"})
+    return env
+
+
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 PROBE_ROOT = REPO_ROOT / "tools" / "footprint_sketches"
 DEFAULT_CORE_SOURCE = REPO_ROOT / "examples" / "Info" / "EspUsbDeviceBringUpCheck" / "sketch.yaml"
@@ -282,6 +289,7 @@ def build_one(
         ],
         capture_output=True,
         text=True,
+        env=english_cli_env(),
     )
     elapsed = time.monotonic() - started
     output = (proc.stdout or "") + (proc.stderr or "")

@@ -40,6 +40,14 @@ import tempfile
 import time
 import urllib.request
 
+
+def english_cli_env() -> dict:
+    """arduino-cli localizes its messages; the parsers here match the English text."""
+    env = dict(os.environ)
+    env.update({"LANG": "C", "LC_ALL": "C", "ARDUINO_LOCALE": "en"})
+    return env
+
+
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 PACKAGE_INDEX_URL = "https://espressif.github.io/arduino-esp32/package_esp32_index.json"
 # Floor for `auto` core discovery: every released core from 3.2.0 on. The matrix
@@ -425,6 +433,7 @@ def main() -> int:
                     proc = subprocess.run(
                         ["arduino-cli", "compile", "--profile", target, str(sketch_dir)],
                         capture_output=True, text=True,
+                        env=english_cli_env(),
                     )
                     combined = (proc.stderr or "") + (proc.stdout or "")
                     state = classify(proc.returncode, combined)
