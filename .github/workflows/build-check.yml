@@ -51,13 +51,13 @@ jobs:
         profile: [esp32s3, esp32p4, esp32p4x, esp32s31, esp32s2]
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Arduino CLI
         uses: arduino/setup-arduino-cli@v2
 
       - name: Cache the Arduino platform and tools
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ~/.arduino15

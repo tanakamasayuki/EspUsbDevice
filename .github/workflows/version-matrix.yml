@@ -78,7 +78,7 @@ jobs:
             --core-versions "${{ matrix.core }}" \
             --json-only \
             --json "out/${{ matrix.core }}.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: compat-${{ matrix.core }}
           path: out/*.json
@@ -100,7 +100,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           path: artifacts
           pattern: compat-*

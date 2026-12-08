@@ -36,7 +36,7 @@ jobs:
           python-version: "3.11"
       - uses: arduino/setup-arduino-cli@v2
       - name: Cache Arduino platform and tools
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ~/.arduino15
@@ -53,13 +53,13 @@ jobs:
             --json "metrics/${{ matrix.target }}.json" \
             --artifacts-dir "build-artifacts"
       - name: Upload normalized metrics
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: footprint-metrics-${{ matrix.target }}
           path: metrics/*.json
           if-no-files-found: error
       - name: Upload maps and binaries
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: footprint-builds-${{ matrix.target }}
           path: build-artifacts/${{ matrix.target }}/
@@ -83,7 +83,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           path: footprint-input
           pattern: footprint-metrics-*
