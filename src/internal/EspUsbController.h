@@ -100,7 +100,7 @@ bool espusb_controller_io_ready(uint8_t port);
 void espusb_controller_event(const EspUsbControllerEvent *, bool inIsr);
 // helper to send bus signal event
 static inline void espusb_controller_event_bus_signal (uint8_t rhport, EspUsbControllerEventKind eid, bool in_isr) {
-  EspUsbControllerEvent event = {0};
+  EspUsbControllerEvent event = {};
   event.rhport = rhport;
   event.event_id = eid;
   espusb_controller_event(&event, in_isr);
@@ -108,7 +108,7 @@ static inline void espusb_controller_event_bus_signal (uint8_t rhport, EspUsbCon
 
 // helper to send bus reset event
 static inline  void espusb_controller_event_bus_reset (uint8_t rhport, EspUsbSpeed speed, bool in_isr) {
-  EspUsbControllerEvent event = {0};
+  EspUsbControllerEvent event = {};
   event.rhport = rhport;
   event.event_id = ESPUSB_CONTROLLER_EVENT_BUS_RESET;
   event.bus_reset.speed = speed;
@@ -117,7 +117,7 @@ static inline  void espusb_controller_event_bus_reset (uint8_t rhport, EspUsbSpe
 
 // helper to send setup received
 static inline void espusb_controller_event_setup_received(uint8_t rhport, uint8_t const * setup, bool in_isr) {
-  EspUsbControllerEvent event = {0};
+  EspUsbControllerEvent event = {};
   event.rhport = rhport;
   event.event_id = ESPUSB_CONTROLLER_EVENT_SETUP_RECEIVED;
   event.setup_received = espusb_decode_setup(setup);
@@ -126,7 +126,7 @@ static inline void espusb_controller_event_setup_received(uint8_t rhport, uint8_
 
 // helper to send transfer complete event
 static inline void espusb_controller_event_xfer_complete (uint8_t rhport, uint8_t ep_addr, uint32_t xferred_bytes, uint8_t result, bool in_isr) {
-  EspUsbControllerEvent event = {0};
+  EspUsbControllerEvent event = {};
   event.rhport = rhport;
   event.event_id = ESPUSB_CONTROLLER_EVENT_XFER_COMPLETE;
   event.xfer_complete.ep_addr = ep_addr;
@@ -136,7 +136,7 @@ static inline void espusb_controller_event_xfer_complete (uint8_t rhport, uint8_
 }
 
 static inline void espusb_controller_event_sof(uint8_t rhport, uint32_t frame_count, bool in_isr) {
-  EspUsbControllerEvent event = {0};
+  EspUsbControllerEvent event = {};
   event.rhport = rhport;
   event.event_id = ESPUSB_CONTROLLER_EVENT_SOF;
   event.sof.frame_count = frame_count;
