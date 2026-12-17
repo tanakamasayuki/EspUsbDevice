@@ -1,6 +1,22 @@
 # Changelog / 変更履歴
 
 ## Unreleased
+- (EN) Network (CDC-NCM): Linux, and other hosts that follow the NCM
+  specification, could not reach the device; the link stayed without an
+  address and ping failed (#5). These hosts align each OUT datagram's payload,
+  after the 14-byte Ethernet header, so the datagram itself starts 2 bytes
+  past a 4-byte boundary, and the device dropped every such datagram as
+  invalid. The device now accepts them, and still accepts datagrams whose
+  start is aligned. GET_NTB_PARAMETERS now reports `wNdpInPayloadRemainder`
+  as 2, which is where the payload of the device's IN datagrams already was.
+- (JA) ネットワーク（CDC-NCM）：Linux など、NCM の規格どおりに動く Host から
+  device に届かず、アドレスが付かないまま ping も通りませんでした（#5）。こうした
+  Host は、OUT の datagram の payload（14 byte の Ethernet header の後ろ）を
+  そろえるので、datagram の先頭は 4 byte の境界から 2 byte ずれます。device は
+  それを不正として全部捨てていました。今はこれを受け取り、先頭がそろった datagram
+  もこれまでどおり受け取ります。GET_NTB_PARAMETERS の `wNdpInPayloadRemainder`
+  は 2 を返すようにしました。device が送る IN の datagram の payload は、もとから
+  この位置にあります。
 
 ## 3.4.0
 - (EN) ESP32-S31: supported as a Device on its high-speed OTG controller, the
