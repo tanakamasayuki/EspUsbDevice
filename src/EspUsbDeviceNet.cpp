@@ -14,6 +14,8 @@
 namespace {
 portMUX_TYPE netLock = portMUX_INITIALIZER_UNLOCKED;
 using espusb::internal::NetGuard;
+constexpr size_t ethernetHeaderBytes = 14;
+constexpr uint16_t ncmAlignment = 4;
 const espusb::internal::UsbClassDriver &netDriver();
 uint16_t get16(const uint8_t *p) { return uint16_t(p[0]) | uint16_t(p[1]) << 8; }
 uint32_t get32(const uint8_t *p) { return get16(p) | uint32_t(get16(p + 2)) << 16; }
@@ -169,9 +171,9 @@ struct EspUsbNetState {
     s->armTx(); s->armRx(); s->armNotification();
   }
   bool enqueue(const uint8_t *data, size_t bytes) {
-    if (!data || bytes < 14 || bytes > owner.netConfig_.maxFrameBytes || stopping.load() || !active || (draining&1) || espusb_device_edpt_stalled(port,in)) return false;
+    if (!data || bytes < ethernetHeaderBytes || bytes > owner.netConfig_.maxFrameBytes || stopping.load() || !active || (draining&1) || espusb_device_edpt_stalled(port,in)) return false;
     NetSlot *s = tail;
-    if (!s || s->count == datagrams || aligned(s->used,4) + bytes > maxIn) {
+    if (!s || s->count == datagrams || aligned(s->used,ncmAlignment) + bytes > maxIn) {
       s = nullptr;
       for (size_t i = 0; i < owner.netConfig_.txBuffers; ++i) if (slots[i].phase == NetSlot::Free) { s = &slots[i]; break; }
       if (!s) return false;
@@ -181,7 +183,7 @@ struct EspUsbNetState {
       put32(s->data+12,0x304d434e); put16(s->data+16,uint16_t(12+4*datagrams));
       if (tail) tail->next = s; else head = s; tail = s;
     }
-    const size_t offset = aligned(s->used,4);
+    const size_t offset = aligned(s->used,ncmAlignment);
     memset(s->data+s->used,0,offset-s->used);
     memcpy(s->data+offset,data,bytes);
     put16(s->data+20+4*s->count,uint16_t(offset)); put16(s->data+22+4*s->count,uint16_t(bytes));
@@ -204,7 +206,10 @@ struct EspUsbNetState {
     for (size_t i = 0; i < entries; ++i) {
       const size_t start = get16(ndp+8+4*i), n = get16(ndp+10+4*i);
       if (!start && !n) { ended = true; continue; }
-      if (ended || !start || n < 14 || n > c.maxFrameBytes || start < 12 || start % 4 || start > length || n > length-start || (start < index+table && start+n > index)) return false;
+      // OUT NTBs align the payload after the Ethernet header. Keep accepting
+      // frame-aligned datagrams from hosts that used the previous convention.
+      const bool alignedDatagram = (start + ethernetHeaderBytes) % ncmAlignment == 0 || start % ncmAlignment == 0;
+      if (ended || !start || n < ethernetHeaderBytes || n > c.maxFrameBytes || start < 12 || !alignedDatagram || start > length || n > length-start || (start < index+table && start+n > index)) return false;
       for (size_t j = 0; j < i; ++j) {
         const size_t other = get16(ndp+8+4*j), size = get16(ndp+10+4*j);
         if (start < other+size && other < start+n) return false;
@@ -274,9 +279,12 @@ struct EspUsbNetState {
       case 0x80:
         n = 28; put16(s->control,28); put16(s->control+2,1);
         put32(s->control+4,s->owner.netConfig_.ntbInBytes);
-        put16(s->control+8,4); put16(s->control+12,4);
+        put16(s->control+8,ncmAlignment);
+        // IN aligns the frame start, so its payload begins 14 bytes later.
+        put16(s->control+10,ethernetHeaderBytes % ncmAlignment);
+        put16(s->control+12,ncmAlignment);
         put32(s->control+16,s->owner.netConfig_.ntbOutBytes);
-        put16(s->control+20,4); put16(s->control+24,4); put16(s->control+26,uint16_t(s->owner.netConfig_.maxDatagrams)); break;
+        put16(s->control+20,ncmAlignment); put16(s->control+24,ncmAlignment); put16(s->control+26,uint16_t(s->owner.netConfig_.maxDatagrams)); break;
       case 0x85: n = r->wLength >= 8 ? 8 : 4; put32(s->control,s->maxIn); put16(s->control+4,s->datagrams); break;
       case 0x87: n = 2; put16(s->control,s->owner.netConfig_.maxFrameBytes); break;
       case 0x83: case 0x89: n = 2; break;
@@ -357,7 +365,7 @@ void EspUsbDeviceNet::assignFunctionIds(uint8_t instance, uint8_t nameIndex) {
 esp_err_t EspUsbDeviceNet::configure(const EspUsbNetConfig &c) {
   if (state_) return ESP_ERR_INVALID_STATE;
   if (c.ntbInBytes < 2048 || c.ntbInBytes > 65535 || c.ntbOutBytes < 2048 || c.ntbOutBytes > 65535 ||
-      c.maxFrameBytes < 14 || size_t(c.maxFrameBytes)+28 > std::min(c.ntbInBytes,c.ntbOutBytes) ||
+      c.maxFrameBytes < ethernetHeaderBytes || size_t(c.maxFrameBytes)+28 > std::min(c.ntbInBytes,c.ntbOutBytes) ||
       !c.maxDatagrams || c.maxDatagrams > (65535-24)/4 ||
       c.txBuffers > SIZE_MAX/sizeof(NetSlot) || c.rxBuffers > SIZE_MAX/sizeof(NetSlot) - c.txBuffers) return ESP_ERR_INVALID_SIZE;
   if ((c.txBuffer && (!c.txBuffers || !c.txBufferBytes)) || (c.rxBuffer && (!c.rxBuffers || !c.rxBufferBytes))) return ESP_ERR_INVALID_ARG;

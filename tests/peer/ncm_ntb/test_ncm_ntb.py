@@ -12,7 +12,7 @@ def test_ncm_ntb(dut, peers):
             dut.write(command)
             dut.expect_exact(command.upper() + " 1\r\n", timeout=60)
         device.write("stats")
-        device.expect_exact("STATS 0 tx=43 rx=43 invalid=22\r\n", timeout=5)
+        device.expect_exact("STATS 0 tx=45 rx=45 invalid=22\r\n", timeout=5)
         device.expect_exact("STATS 1 tx=1 rx=1 invalid=0\r\n", timeout=5)
         device.expect_exact("REJECTED 0\r\n", timeout=5)
         device.write("ip")

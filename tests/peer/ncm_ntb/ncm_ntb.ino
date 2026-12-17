@@ -56,10 +56,12 @@ bool bulk(bool read,unsigned bytes,uint8_t endpoint=0) {
   actual=t->actual_num_bytes; result=t->status;
   return result==USB_TRANSFER_STATUS_COMPLETED && (read || actual==bytes);
 }
-unsigned ntb(bool two=true,bool tableLast=false,bool reverse=false) {
+unsigned ntb(bool two=true,bool tableLast=false,bool reverse=false,bool alignPayload=false) {
   auto *p=output->data_buffer; memset(p,0,16384);
-  const unsigned table=tableLast ? 144 : 12, first=tableLast ? 12 : 32, second=tableLast ? 76 : 96;
-  const unsigned bytes=tableLast ? 164 : two ? 161 : 96;
+  const unsigned padding=alignPayload ? 2 : 0;
+  const unsigned table=tableLast ? 144 : 12;
+  const unsigned first=(tableLast ? 12 : 32)+padding, second=(tableLast ? 76 : 96)+padding;
+  const unsigned bytes=tableLast ? 164 : (two ? 161 : 96)+padding;
   put32(p,0x484d434e); put16(p+4,12); put16(p+8,bytes); put16(p+10,table);
   put32(p+table,0x304d434e); put16(p+table+4,two ? 20 : 16);
   put16(p+table+8,reverse ? second : first); put16(p+table+10,reverse ? 65 : 64);
@@ -78,7 +80,7 @@ bool response(unsigned count,const unsigned *sizes,const unsigned *tags) {
   for (unsigned i=8;i+4<=n;i+=4) {
     const unsigned start=le16(p+table+i),bytes=le16(p+table+i+2);
     if (!start && !bytes) break;
-    if (got>=count || bytes!=sizes[got] || start+bytes>actual) return false;
+    if (got>=count || bytes!=sizes[got] || start%4 || start+bytes>actual) return false;
     for (unsigned j=0;j<bytes;++j) if (p[start+j]!=uint8_t((tags[got]+j)%251)) return false;
     ++got;
   }
@@ -115,8 +117,9 @@ bool matrix() {
     if (!ok) Serial.printf("CASE_FAILED %u\r\n",v);
   }
   const unsigned sizes[]={64,65},tags[]={0x40,0x41};
-  for (unsigned v=0;v<4 && ok;++v) {
-    unsigned bytes=ntb(true,v==2,v==3);
+  for (unsigned v=0;v<5 && ok;++v) {
+    // Linux cdc_ncm aligns each frame's payload, starting after its 14-byte header.
+    unsigned bytes=ntb(true,v==2,v==3,v==4);
     if (v==1) put16(output->data_buffer+8,0);
     const unsigned reverseSizes[]={65,64},reverseTags[]={0x41,0x40};
     ok=bulk(false,bytes) && response(2,v==3 ? reverseSizes : sizes,v==3 ? reverseTags : tags);
@@ -235,6 +238,9 @@ void loop() {
       uint8_t mac[26];
       ok &= request(0x80,6,0x0307,26,0x409); memcpy(mac,control->data_buffer+8,26);
       ok &= request(0x80,6,0x0308,26,0x409) && memcmp(mac,control->data_buffer+8,26)!=0;
+      ok &= request(0xa1,0x80,0,28,0) && le16(control->data_buffer+8+8)==4 &&
+          le16(control->data_buffer+8+10)==2 && le16(control->data_buffer+8+20)==4 &&
+          le16(control->data_buffer+8+22)==0;
     }
     for (unsigned i=0;i<4 && ok;++i) {
       if (i&1) ok &= request(1,11,1,0,i);
