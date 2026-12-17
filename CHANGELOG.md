@@ -1,6 +1,8 @@
 # Changelog / 変更履歴
 
 ## Unreleased
+
+## 3.4.1
 - (EN) Network (CDC-NCM): Linux, and other hosts that follow the NCM
   specification, could not reach the device; the link stayed without an
   address and ping failed (#5). These hosts align each OUT datagram's payload,
