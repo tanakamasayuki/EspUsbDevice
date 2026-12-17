@@ -64,6 +64,7 @@ python3 tools/build_check.py --list   # どの example がどの profile を持�
 Core（Arduino-ESP32）の新しい版で example が build できるかは、repository を変えずに CI で確かめられます。GitHub の Actions で Build Check を手動で実行し（Run workflow）、`core_version` に版（例：`3.3.13`）を入れます。runner の中で全 example の sketch.yaml の Core の版を書き換えてから build し、Summary に使った版を書きます。空のままなら、sketch.yaml が指定する版で build します。
 
 - 5 つの profile すべてで `failed=0` を確かめます。
+- build は `--warnings all` で行い、ライブラリの `src/` から出た警告が 1 つでもあれば失敗にします。ライブラリは警告 0 で build できる状態を保ちます。Core やほかのライブラリの警告は数えません。手元で同じ build path をもう一度使うと、変わっていない file はコンパイルし直さないので、その警告は出ません。全部を確かめるときは `--clean` を付けます。
 - その profile を宣言していない example は skip され、失敗にはなりません。宣言の漏れがないかを `--list` で確かめます。
 - `KILLED by signal` は環境の問題です。build の失敗と区別し、やり直します。
 - 出力は `build/examples/<profile>/` に置かれます（git 対象外）。

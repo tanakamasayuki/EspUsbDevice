@@ -24,9 +24,17 @@ profiles out of the sketch-path-only default Arduino cache.
 
 The profile's platform is installed by arduino-cli on first use, so the first run
 for a new target downloads a toolchain.
+
+Every build uses `--warnings all`, and a warning reported in the library's own
+`src/` fails the run even when the build succeeds. Warnings from the core or
+other libraries are not counted. arduino-cli reuses library objects from an
+earlier build in the same build path without recompiling them, so a local re-run
+only reports warnings for files that changed; pass --clean for a full check. CI
+starts from an empty build directory.
 """
 
 import argparse
+import os
 import pathlib
 import re
 import shutil
@@ -35,6 +43,27 @@ import sys
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 EXAMPLES_ROOT = REPO_ROOT / "examples"
+LIBRARY_SRC = REPO_ROOT / "src"
+WARNING_RE = re.compile(r"^(?P<path>[^\s:][^:]*):(?P<line>\d+):(?:\d+:)? warning: (?P<text>.*)$")
+
+
+def library_warnings(output: str) -> list[str]:
+    """Warnings whose location is in the library's src/, one entry per site."""
+    found = []
+    for line in output.splitlines():
+        m = WARNING_RE.match(line.strip())
+        if not m:
+            continue
+        try:
+            path = pathlib.Path(m["path"]).resolve()
+        except OSError:
+            continue
+        if not path.is_relative_to(LIBRARY_SRC):
+            continue
+        entry = f"{path.relative_to(REPO_ROOT)}:{m['line']}: {m['text']}"
+        if entry not in found:
+            found.append(entry)
+    return found
 
 
 def profiles_in(sketch_yaml: pathlib.Path) -> list[str]:
@@ -79,6 +108,11 @@ def main() -> int:
         action="store_true",
         help="list examples and their profiles, then exit",
     )
+    parser.add_argument(
+        "--clean",
+        action="store_true",
+        help="rebuild everything, so warnings from unchanged library files are reported too",
+    )
     args = parser.parse_args()
 
     sketches = sorted(EXAMPLES_ROOT.rglob("sketch.yaml"))
@@ -119,6 +153,9 @@ def main() -> int:
     print(f"Building {len(targets)} example(s) with profile '{args.profile}'\n")
     results = []
     killed = []
+    # GCC translates "warning:" under a non-English locale.
+    env = dict(os.environ, LANG="C", LC_ALL="C", ARDUINO_LOCALE="en")
+    warnings: dict[str, list[pathlib.Path]] = {}
     for sketch_dir in targets:
         rel = sketch_dir.relative_to(REPO_ROOT)
         print(f"==> {rel}")
@@ -127,10 +164,12 @@ def main() -> int:
         build_path = REPO_ROOT / "build" / "examples" / args.profile / sketch_dir.relative_to(EXAMPLES_ROOT)
         build_path.mkdir(parents=True, exist_ok=True)
         proc = subprocess.run(
-            ["arduino-cli", "compile", "--profile", args.profile,
+            ["arduino-cli", "compile", "--profile", args.profile, "--warnings", "all",
+             *(["--clean"] if args.clean else []),
              "--build-path", str(build_path), str(sketch_dir)],
             capture_output=True,
             text=True,
+            env=env,
         )
         if proc.returncode < 0:
             # A negative return code is a signal, not a compiler verdict:
@@ -146,8 +185,13 @@ def main() -> int:
             continue
         ok = proc.returncode == 0
         results.append((rel, ok))
+        found = library_warnings((proc.stdout or "") + (proc.stderr or ""))
+        for entry in found:
+            warnings.setdefault(entry, []).append(rel)
         if ok:
-            print("    PASS")
+            print(f"    PASS ({len(found)} library warning(s))" if found else "    PASS")
+            for entry in found:
+                print(f"    | {entry}")
         else:
             print(f"    FAIL (exit {proc.returncode})")
             tail = (proc.stderr or proc.stdout).strip().splitlines()[-8:]
@@ -168,7 +212,14 @@ def main() -> int:
             f"\n{len(killed)} build(s) were killed by a signal. Re-run before "
             "investigating: this is an environment failure, not a code failure."
         )
-    return 1 if failed else 0
+    if warnings:
+        print(f"\n{len(warnings)} warning(s) in the library's src/ (the library builds warning-free):")
+        for entry, sketches_with in warnings.items():
+            print(f"  {entry}  [{len(sketches_with)} example(s), e.g. {sketches_with[0]}]")
+            if os.environ.get("GITHUB_ACTIONS"):
+                path, line, text = entry.split(":", 2)
+                print(f"::error file={path},line={line}::{text.strip()}")
+    return 1 if failed or warnings else 0
 
 
 if __name__ == "__main__":
