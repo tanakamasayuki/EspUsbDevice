@@ -111,7 +111,8 @@ struct EspUsbNetState {
     tx->phase = NetSlot::Hardware; put16(tx->data + 6,sequence++);
     if (!espusb_device_edpt_xfer(port,in,tx->data,tx->used,false)) {
       tx->phase = NetSlot::Queued; tx->next = head; head = tx;
-      if (!tail) tail = tx; tx = nullptr;
+      if (!tail) tail = tx;
+      tx = nullptr;
       espusb::internal::postUsbRuntimeJob(job);
     }
   }
@@ -421,7 +422,8 @@ uint16_t EspUsbDeviceNet::configurationDescriptor(uint8_t *dst, uint8_t itf, uin
     7,5,uint8_t(0x80|(ep+1)),2,uint8_t(packet),uint8_t(packet>>8),0,
     7,5,uint8_t(ep+1),2,uint8_t(packet),uint8_t(packet>>8),0
   };
-  if (dst) memcpy(dst,bytes,sizeof(bytes)); return sizeof(bytes);
+  if (dst) memcpy(dst,bytes,sizeof(bytes));
+  return sizeof(bytes);
 }
 esp_err_t EspUsbDeviceNet::macAddress(const uint8_t mac[6]) {
   if (state_) return ESP_ERR_INVALID_STATE;
@@ -450,7 +452,8 @@ bool EspUsbDeviceNet::endNetwork() {
   void (*stop)(EspUsbDeviceNet &);
   { NetGuard guard; networkReceive_ = nullptr; networkContext_ = nullptr; stop = networkStop_; networkStop_ = nullptr; }
   while (networkUsers_.load()) vTaskDelay(1);
-  if (stop) stop(*this); return true;
+  if (stop) stop(*this);
+  return true;
 }
 esp_err_t EspUsbDeviceNet::ipConfig(IPAddress ip, IPAddress gw, IPAddress mask) { if (netStarted_) return ESP_ERR_INVALID_STATE; cfgIp_=uint32_t(ip); cfgGateway_=uint32_t(gw); cfgNetmask_=uint32_t(mask); return ESP_OK; }
 esp_err_t EspUsbDeviceNet::dhcpServer(bool enable) { if (netStarted_) return ESP_ERR_INVALID_STATE; dhcpServer_=enable; if (enable) dhcpClient_=false; return ESP_OK; }

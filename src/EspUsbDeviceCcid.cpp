@@ -188,11 +188,13 @@ struct EspUsbCcidState {
         if(ep->bEndpointAddress&128){if(s->in)return 0;s->in=ep->bEndpointAddress;}
         else {if(s->out)return 0;s->out=ep->bEndpointAddress;s->packetSize=mps;}
       } else if(espusb_endpoint_type(ep)==ESPUSB_XFER_INTERRUPT && (ep->bEndpointAddress&128) && mps<=8 && s->notify) {
-        if(s->interrupt)return 0;s->interrupt=ep->bEndpointAddress;
+        if(s->interrupt)return 0;
+        s->interrupt=ep->bEndpointAddress;
       } else return 0;
       if(!espusb_device_edpt_open(port,ep))return 0;
     }
-    if(!s->in || !s->out)return 0;s->receive();return needed;
+    if(!s->in || !s->out)return 0;
+    s->receive();return needed;
   }
   static bool control(uint8_t port,uint8_t stage,const EspUsbControlRequest *r) {
     const bool feature=r->bmRequestType==2 && (r->bRequest==1 || r->bRequest==3) && !r->wValue && !r->wLength;

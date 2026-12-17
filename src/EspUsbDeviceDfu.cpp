@@ -127,12 +127,14 @@ struct EspUsbDfuState {
     }
     if (r->bRequest == 4 && r->bmRequestType == 0x21 && !r->wValue && !r->wLength && s->state == Error) {
       if (stage == ESPUSB_CONTROL_STAGE_SETUP) return espusb_device_control_status(port, r);
-      if (stage == ESPUSB_CONTROL_STAGE_ACK) s->reset(); return true;
+      if (stage == ESPUSB_CONTROL_STAGE_ACK) s->reset();
+      return true;
     }
     if (r->bRequest == 6 && r->bmRequestType == 0x21 && !r->wValue && !r->wLength &&
         (s->state == Idle || s->state == DownloadSync || s->state == DownloadIdle || s->state == ManifestSync)) {
       if (stage == ESPUSB_CONTROL_STAGE_SETUP) return espusb_device_control_status(port, r);
-      if (stage == ESPUSB_CONTROL_STAGE_ACK) s->reset(); return true;
+      if (stage == ESPUSB_CONTROL_STAGE_ACK) s->reset();
+      return true;
     }
     if (r->bRequest != 1 || r->bmRequestType != 0x21 ||
         (s->state != Idle && s->state != DownloadIdle) || r->wLength > o.transferSize()) return s->reject();
@@ -218,15 +220,18 @@ uint16_t EspUsbDeviceDfu::configurationDescriptor(uint8_t *dst, uint8_t itf, uin
   const uint8_t attrs = 1 | (mode_ == EspUsbDeviceDfuMode::Runtime ? 8 : config_.manifestationTolerant ? 4 : 0);
   const uint8_t data[] = {9,4,itf,0,0,0xfe,1,uint8_t(mode_ == EspUsbDeviceDfuMode::Runtime ? 1 : 2),stringIndex_,
     9,0x21,attrs,uint8_t(timeout),uint8_t(timeout >> 8),uint8_t(n),uint8_t(n >> 8),0x10,1};
-  if (dst) memcpy(dst, data, sizeof(data)); return sizeof(data);
+  if (dst) memcpy(dst, data, sizeof(data));
+  return sizeof(data);
 }
 size_t EspUsbDeviceDfu::transferCapacity() const { return state_ && state_->buffer ? config_.transferBytes : 0; }
 esp_err_t EspUsbDeviceDfu::onDetach(DetachCallback c) {
-  if (state_) return ESP_ERR_INVALID_STATE; if (mode_ != EspUsbDeviceDfuMode::Runtime) return ESP_ERR_INVALID_ARG;
+  if (state_) return ESP_ERR_INVALID_STATE;
+  if (mode_ != EspUsbDeviceDfuMode::Runtime) return ESP_ERR_INVALID_ARG;
   detachCallback_ = std::move(c); return ESP_OK;
 }
 esp_err_t EspUsbDeviceDfu::setDetachHandler(DetachHandler h) {
-  if (state_) return ESP_ERR_INVALID_STATE; if (mode_ != EspUsbDeviceDfuMode::Runtime) return ESP_ERR_INVALID_ARG;
+  if (state_) return ESP_ERR_INVALID_STATE;
+  if (mode_ != EspUsbDeviceDfuMode::Runtime) return ESP_ERR_INVALID_ARG;
   detachHandler_ = std::move(h); return ESP_OK;
 }
 esp_err_t EspUsbDeviceDfu::onProgress(ProgressCallback c) { if (state_) return ESP_ERR_INVALID_STATE; progressCallback_ = std::move(c); return ESP_OK; }

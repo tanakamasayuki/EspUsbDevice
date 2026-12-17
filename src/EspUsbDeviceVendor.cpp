@@ -24,7 +24,8 @@ uint16_t EspUsbDeviceVendor::configurationDescriptor(uint8_t *dst, uint8_t itf, 
       7, ESPUSB_DESC_ENDPOINT, ep, ESPUSB_XFER_BULK, uint8_t(packet), uint8_t(packet >> 8), 0,
       7, ESPUSB_DESC_ENDPOINT, uint8_t(0x80 | ep), ESPUSB_XFER_BULK, uint8_t(packet), uint8_t(packet >> 8), 0,
   };
-  if (dst) memcpy(dst, descriptor, sizeof(descriptor)); return sizeof(descriptor);
+  if (dst) memcpy(dst, descriptor, sizeof(descriptor));
+  return sizeof(descriptor);
 }
 
 esp_err_t EspUsbDeviceVendor::onControlRequest(ControlRequestCallback cb) {

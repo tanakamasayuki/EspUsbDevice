@@ -166,7 +166,8 @@ struct Core {
     case 2: case 7:
       if (r.wIndex) return false;
       p=type==2 ? espusb_device_descriptor_configuration(index) : espusb_device_descriptor_other_speed_configuration(index);
-      if (p) bytes=uint16_t(p[2]) | uint16_t(p[3])<<8; break;
+      if (p) bytes=uint16_t(p[2]) | uint16_t(p[3])<<8;
+      break;
     case 3:
       p=reinterpret_cast<const uint8_t *>(espusb_device_descriptor_string(index,r.wIndex)); if (p) bytes=p[0]; break;
     case 6:
@@ -466,7 +467,8 @@ void runUsbDeviceCore(uint32_t milliseconds) {
       if(event.setup!=s->setup.load())break;
       s->connected.store(true);s->endpoints[0].flags=s->endpoints[1].flags=0;
       s->control={};s->control.request=e.setup_received;s->control.serial=event.setup;s->control.bus=event.bus;s->control.phase=Control::Phase::Setup;
-      if(!s->dispatch() && s->currentControl())s->stallControl();break;
+      if(!s->dispatch() && s->currentControl())s->stallControl();
+      break;
     case ESPUSB_CONTROLLER_EVENT_XFER_COMPLETE: {
       // Reconfiguration may already have reopened the same endpoint and
       // armed a different buffer. Old queued data must not clear its flags
@@ -538,7 +540,8 @@ bool espusb_device_edpt_claim(uint8_t port,uint8_t address) {
   portENTER_CRITICAL(&endpointLock);bool ok=!(ep->flags&(Busy|Claimed|Halted));if(ok)ep->flags|=Claimed;portEXIT_CRITICAL(&endpointLock);return ok;
 }
 bool espusb_device_edpt_release(uint8_t port,uint8_t address) {
-  if(!core || port!=core->port)return false;auto *ep=core->endpoint(address);if(!ep)return false;
+  if(!core || port!=core->port)return false;
+  auto *ep=core->endpoint(address);if(!ep)return false;
   portENTER_CRITICAL(&endpointLock);bool ok=(ep->flags&Claimed) && !(ep->flags&Busy);if(ok)ep->flags &= uint8_t(~Claimed);portEXIT_CRITICAL(&endpointLock);return ok;
 }
 bool espusb_device_edpt_xfer(uint8_t port,uint8_t address,uint8_t *buffer,uint32_t bytes,bool inIsr) {
@@ -580,7 +583,8 @@ void espusb_controller_event(const EspUsbControllerEvent *data,bool inIsr) {
   }
   if(data->event_id==ESPUSB_CONTROLLER_EVENT_SETUP_RECEIVED)s->setup.fetch_add(1);
   if(data->event_id==ESPUSB_CONTROLLER_EVENT_SUSPEND || data->event_id==ESPUSB_CONTROLLER_EVENT_RESUME) {
-    if(!s->connected.load())return;s->suspended.store(data->event_id==ESPUSB_CONTROLLER_EVENT_SUSPEND);
+    if(!s->connected.load())return;
+    s->suspended.store(data->event_id==ESPUSB_CONTROLLER_EVENT_SUSPEND);
   }
   if(data->event_id==ESPUSB_CONTROLLER_EVENT_UNPLUGGED){s->connected.store(false);s->configuration.store(0);s->suspended.store(false);}
   if(data->event_id==ESPUSB_CONTROLLER_EVENT_SOF) {
