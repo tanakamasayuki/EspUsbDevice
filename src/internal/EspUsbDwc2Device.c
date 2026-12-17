@@ -775,7 +775,7 @@ static void handle_bus_reset(uint8_t rhport) {
 
   // 6. Configure maximum packet size for EP0
   uint8_t mps = 0;
-  switch (ESPUSB_CONTROL_PACKET_BYTES) {
+  switch ((unsigned)ESPUSB_CONTROL_PACKET_BYTES) {
     case 8: mps = 3; break;
     case 16: mps = 2; break;
     case 32: mps = 1; break;
