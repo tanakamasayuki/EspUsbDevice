@@ -69,7 +69,7 @@ bool message(uint8_t type,unsigned n,unsigned expected,int error=-1,uint8_t slot
   for(unsigned j=0;j<n;++j)t->data_buffer[10+j]=uint8_t(j*37+n);
   if(!transfer(t,out[selected],10+n) || t->actual_num_bytes!=10+int(n))return false;
   t=input[selected];if(!transfer(t,in[selected],((expected+10+PROBE_BULK_MPS-1)/PROBE_BULK_MPS+1)*PROBE_BULK_MPS))return false;
-  bool ok=t->actual_num_bytes==int(expected+10) && get32(t->data_buffer+1)==expected && t->data_buffer[6]==sequence && (t->data_buffer[7]&0xc0)==(error<0 ? 0:0x40) && (error<0 || t->data_buffer[8]==error) && t->data_buffer[0]==(type==0x62 || type==0x6f ? 0x80:type==0x6e ? 0x83:(type==0x61 || type==0x6c || type==0x6d) ? 0x82:0x81);
+  bool ok=t->actual_num_bytes==int(expected+10) && get32(t->data_buffer+1)==expected && t->data_buffer[6]==sequence && (t->data_buffer[7]&0xc0)==(error<0 ? 0:0x40) && (error<0 || t->data_buffer[8]==error) && t->data_buffer[0]==(type==0x62 || type==0x6f ? 0x80:type==0x6b ? 0x83:(type==0x61 || type==0x6c || type==0x6d) ? 0x82:0x81);
   if(!ok)Serial.printf("REPLY_ERROR type=%u status=%u error=%u actual=%u length=%u\r\n",t->data_buffer[0],t->data_buffer[7],t->data_buffer[8],unsigned(t->actual_num_bytes),unsigned(get32(t->data_buffer+1)));
   return ok;
 }
@@ -97,7 +97,7 @@ bool halt(unsigned which) {
 }
 bool fragment(bool partial) {
   auto *t=output[selected];memset(t->data_buffer,0,PROBE_BULK_MPS);
-  t->data_buffer[0]=partial ? 0x6e:0x62;put32(t->data_buffer+1,partial ? 4*PROBE_BULK_MPS-10:0);t->data_buffer[6]=++sequence;
+  t->data_buffer[0]=partial ? 0x6b:0x62;put32(t->data_buffer+1,partial ? 4*PROBE_BULK_MPS-10:0);t->data_buffer[6]=++sequence;
   const unsigned bytes=partial ? PROBE_BULK_MPS:10;
   const bool ok=transfer(t,out[selected],bytes) && t->actual_num_bytes==int(bytes);
   events(5);return ok;
@@ -165,14 +165,15 @@ void loop() {
     Serial.printf("POWERED %u\r\n",unsigned(ok && p[0]==0x80 && p[10]==0x3b && p[11]==0x80 && p[12]==1 && p[13]==0x81));
   } else if(s.startsWith("exchange ")) {
     unsigned n,escape;sscanf(s.c_str(),"exchange %u %u",&n,&escape);
-    bool ok=n<=1536 && message(escape ? 0x6e:0x6f,n,n);auto *p=input[selected]->data_buffer;
+    bool ok=n<=1536 && message(escape ? 0x6b:0x6f,n,n);auto *p=input[selected]->data_buffer;
     for(unsigned j=0;ok && j<n;++j)ok &= p[10+j]==uint8_t(uint8_t(j*37+n)^(0x31+selected));
     Serial.printf("EXCHANGED %u\r\n",unsigned(ok));
   } else if(s.startsWith("present ")) {
     bool ok=message(0x65,0,0);Serial.printf("PRESENT %u\r\n",unsigned(ok && ((input[selected]->data_buffer[7]&3)!=2)==bool(s.substring(8).toInt())));
   } else if(s=="abort")Serial.printf("ABORTED %u\r\n",unsigned(abortCommand()));
   else if(s=="errors") {
-    bool ok=message(0x65,0,0,5,1) && message(0xff,0,0,0) && message(0x6e,capacities[selected]-9,0,0xfc) && message(0x6f,0,0,0xfc,0,UINT32_MAX);
+    // IccClock (0x6e) and T0APDU (0x6a) are not supported; Escape is 0x6b.
+    bool ok=message(0x65,0,0,5,1) && message(0xff,0,0,0) && message(0x6e,0,0,0) && message(0x6a,0,0,0) && message(0x6b,capacities[selected]-9,0,0xfc) && message(0x6f,0,0,0xfc,0,UINT32_MAX);
     Serial.printf("ERRORS %u\r\n",unsigned(ok));
   } else if(s.startsWith("notice ")) {
     bool ok=notice[selected] && transfer(input[selected],notice[selected],8);

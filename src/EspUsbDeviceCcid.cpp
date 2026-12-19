@@ -26,11 +26,9 @@ static constexpr uint8_t CCID_PC_TO_RDR_SET_PARAMETERS = 0x61;
 static constexpr uint8_t CCID_PC_TO_RDR_ICC_POWER_ON = 0x62;
 static constexpr uint8_t CCID_PC_TO_RDR_ICC_POWER_OFF = 0x63;
 static constexpr uint8_t CCID_PC_TO_RDR_GET_SLOT_STATUS = 0x65;
-static constexpr uint8_t CCID_PC_TO_RDR_ICC_CLOCK = 0x6a;
-static constexpr uint8_t CCID_PC_TO_RDR_T0_APDU = 0x6b;
 static constexpr uint8_t CCID_PC_TO_RDR_GET_PARAMETERS = 0x6c;
 static constexpr uint8_t CCID_PC_TO_RDR_RESET_PARAMETERS = 0x6d;
-static constexpr uint8_t CCID_PC_TO_RDR_ESCAPE = 0x6e;
+static constexpr uint8_t CCID_PC_TO_RDR_ESCAPE = 0x6b;
 static constexpr uint8_t CCID_PC_TO_RDR_XFR_BLOCK = 0x6f;
 static constexpr uint8_t CCID_PC_TO_RDR_ABORT = 0x72;
 
@@ -678,15 +676,10 @@ void EspUsbDeviceCcid::handleMessage(const uint8_t *message, size_t length)
     sendStatus(CCID_RDR_TO_PC_SLOT_STATUS, slot, sequence, CCID_COMMAND_OK, 0, 0);
     return;
 
-  case CCID_PC_TO_RDR_ICC_CLOCK:
-  case CCID_PC_TO_RDR_T0_APDU:
-    // Nothing to do - the device already handles clock and T=0 header handling
-    // itself - but a slot status answer is what the host expects.
-    sendStatus(CCID_RDR_TO_PC_SLOT_STATUS, slot, sequence, CCID_COMMAND_OK, 0, 0);
-    return;
-
   default:
     // bError 0 is the index of bMessageType: "that message is not supported".
+    // This includes IccClock (dwFeatures does not offer clock stop) and T0APDU
+    // (dwProtocols offers only T=1).
     sendStatus(CCID_RDR_TO_PC_SLOT_STATUS, slot, sequence, CCID_COMMAND_FAILED,
                ESP_USB_DEVICE_CCID_ERROR_CMD_NOT_SUPPORTED, 0);
     return;
