@@ -1,6 +1,18 @@
 # Changelog / 変更履歴
 
 ## Unreleased
+- (EN) CCID: Escape is now message type 0x6B, as in CCID 1.1 §6.1 (was 0x6E,
+  which is IccClock). An Escape from a PC driver or another host stack never
+  reached `onEscape`. A host that sends Escape as 0x6E, such as EspUsbHost
+  2.11.1 and earlier, no longer reaches it. IccClock (0x6E) and T0APDU (0x6A)
+  now get CMD_NOT_SUPPORTED instead of a successful slot status: the device
+  cannot stop the clock and offers only T=1.
+- (JA) CCID：Escape の message の番号を、CCID 1.1 の §6.1 どおり 0x6B にしました
+  （これまでは IccClock の番号の 0x6E）。PC の driver やほかの Host からの Escape は、
+  `onEscape` に届いていませんでした。Escape を 0x6E で送る Host（EspUsbHost
+  2.11.1 以前など）からは届かなくなります。IccClock（0x6E）と T0APDU（0x6A）には、
+  成功の SlotStatus ではなく CMD_NOT_SUPPORTED を返すようにしました。device は
+  clock を止められず、T=1 だけに対応しているためです。
 
 ## 3.4.1
 - (EN) Network (CDC-NCM): Linux, and other hosts that follow the NCM
