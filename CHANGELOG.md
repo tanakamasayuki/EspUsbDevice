@@ -1,6 +1,8 @@
 # Changelog / 変更履歴
 
 ## Unreleased
+
+## 3.4.2
 - (EN) CCID: Escape is now message type 0x6B, as in CCID 1.1 §6.1 (was 0x6E,
   which is IccClock). An Escape from a PC driver or another host stack never
   reached `onEscape`. A host that sends Escape as 0x6E, such as EspUsbHost
