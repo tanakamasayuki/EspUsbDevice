@@ -1,6 +1,16 @@
 # Changelog / 変更履歴
 
 ## Unreleased
+- (EN) All USB traffic could stop when the host's ACK of the last packet of an
+  EP0 IN stage was lost on the wire: the device never armed
+  the status stage, the next SETUP blocked every OUT endpoint, and a lost ACK
+  of a status IN could also reset the chip by the interrupt watchdog. The
+  device now treats that packet as sent and goes on with the request.
+- (JA) EP0 の IN の最後の packet に対する Host の ACK が途中で失われると、
+  USB の通信がすべて止まることがありました。device が
+  status stage を準備せず、次の SETUP がすべての OUT endpoint を止めていました。
+  status の IN の ACK が失われると、割込み watchdog で chip が reset することも
+  ありました。その packet を送れたものとして、request を続けるようにしました。
 
 ## 3.4.2
 - (EN) CCID: Escape is now message type 0x6B, as in CCID 1.1 §6.1 (was 0x6E,
