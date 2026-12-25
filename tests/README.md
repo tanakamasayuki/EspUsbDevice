@@ -91,6 +91,7 @@ CI (`.github/workflows/tests.yml`) runs it together with `pytest --combo all --c
 | `p4x_pc` | `p4x_hs_pc` (P4X) | none (the Linux PC is Host) | HS |
 | `p4x_s31_hs` | `p4xb_hs_host` (a second P4X) | `s31_hs_device` (S31) | HS |
 | `s31_p4x_hs` | `s31_hs_host` (S31) | `p4xb_hs_device` (the second P4X) | HS |
+| `x035_s3` | `x035_host` (CH32X035, a raw Host that can leave out chosen ACKs) | `s3_oep_device` (S3) | FS |
 
 - A combo without matching profiles is not expanded. A test that fits no combo is skipped as `combo=none`.
 - A missing port, or one board given two roles, is skipped before the build.
@@ -139,6 +140,7 @@ Each board has a serial port for flashing and logs, separate from the USB link u
 | 3-3 / 3-4 | ESP32-P4 v3.2 (P4X) | 32 MiB | USB Serial/JTAG on 3-3 | HS port on 3-4 linked directly to the Linux PC | `p4x_pc` |
 | 7-1 | ESP32-S31 (S31-Function-CoreBoard-1) | — | CP2102N UART | USB 2.0 Type-A (HS OTG) linked directly to the HS port of 7-2 | `p4x_s31_hs`, `s31_p4x_hs` |
 | 7-2 | ESP32-P4 v3.2 (P4X) | — | USB Serial/JTAG | HS link with 7-1 | `p4x_s31_hs`, `s31_p4x_hs` |
+| 4-1 / 4-2 | CH32X035C8T6 and ESP32-S3 | — | X035: flashed through the OEP probe (4-1), console on SerialDMSeq. S3: CH340 UART | X035's USB (PC16/PC17) linked to the S3's native USB at FS | `x035_s3` |
 
 Position `N-M` is port M of hub N. The bench ledger (`oep-bench/hosts/native-linux/` README and `inventory.json`) is the authoritative record.
 

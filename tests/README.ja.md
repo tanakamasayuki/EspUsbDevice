@@ -91,6 +91,7 @@ CI（`.github/workflows/tests.yml`）は、これと `pytest --combo all --colle
 | `p4x_pc` | `p4x_hs_pc`（P4X） | なし（Linux PC が Host） | HS |
 | `p4x_s31_hs` | `p4xb_hs_host`（二台目の P4X） | `s31_hs_device`（S31） | HS |
 | `s31_p4x_hs` | `s31_hs_host`（S31） | `p4xb_hs_device`（二台目の P4X） | HS |
+| `x035_s3` | `x035_host`（CH32X035。ACK を出さないことを選べる生の Host） | `s3_oep_device`（S3） | FS |
 
 - 対応する profile のない組は展開されません。どの組にも合わない test は `combo=none` で skip されます。
 - port が未設定の場合や、同じ実機に二役を割り当てた場合も、build の前に skip されます。
@@ -139,6 +140,7 @@ CI（`.github/workflows/tests.yml`）は、これと `pytest --combo all --colle
 | 3-3 / 3-4 | ESP32-P4 v3.2（P4X） | 32 MiB | 3-3 の USB Serial/JTAG | 3-4 の HS 口を Linux PC へ直結 | `p4x_pc` |
 | 7-1 | ESP32-S31（S31-Function-CoreBoard-1） | — | CP2102N UART | USB 2.0 の Type-A（HS OTG）を 7-2 の HS 口と直結 | `p4x_s31_hs`, `s31_p4x_hs` |
 | 7-2 | ESP32-P4 v3.2（P4X） | — | USB Serial/JTAG | 7-1 と HS 直結 | `p4x_s31_hs`、`s31_p4x_hs` |
+| 4-1 / 4-2 | CH32X035C8T6 と ESP32-S3 | — | X035 は OEP プローブ（4-1）経由の書込みと SerialDMSeq。S3 は CH340 UART | X035 の USB（PC16/PC17）を S3 の native USB と FS で直結 | `x035_s3` |
 
 位置 `N-M` はハブ N の port M です。設備の正本は bench の台帳（`oep-bench/hosts/native-linux/` の README と `inventory.json`）です。
 

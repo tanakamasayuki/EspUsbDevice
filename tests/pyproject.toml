@@ -39,4 +39,7 @@ arduino_combos = [
     "p4x_s31_hs: primary=p4xb_hs_host,device=s31_hs_device",
     # S31 Host -> the second P4X Device, HS direct link.
     "s31_p4x_hs: primary=s31_hs_host,device=p4xb_hs_device",
+    # A CH32X035 on an OEP probe as a raw FS Host that can leave out chosen
+    # ACKs -> ESP32-S3 Device. The OEP plugin takes the probe's lock.
+    "x035_s3: primary=x035_host,device=s3_oep_device",
 ]

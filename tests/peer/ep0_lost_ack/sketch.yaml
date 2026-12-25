@@ -1,0 +1,9 @@
+profiles:
+  x035_host:
+    fqbn: ch32-riscv-ug:ch32rv:CH32X035:part=CH32X035C8T6,resetpin=reset,wdtautostart=off
+    platforms:
+      - platform: ch32-riscv-ug:ch32rv (0.37.0)
+        platform_index_url: https://ch32-riscv-ug.github.io/ArduinoCore-CH32RV/package_ch32-riscv-ug_index.json
+    port_config:
+      source: dmseq
+default_profile: x035_host
