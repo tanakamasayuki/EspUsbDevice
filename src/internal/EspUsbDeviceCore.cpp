@@ -106,6 +106,7 @@ struct Core {
     if (!currentControl() || (control.phase!=Control::Phase::Setup && control.phase!=Control::Phase::Data)) return false;
     control.phase = Control::Phase::Status;
     const uint8_t ep = control.request.wLength && (control.request.bmRequestType & 128) ? 0 : 128;
+    if (ep) espusb_controller_ep0_in_last(port,true);
     return espusb_device_edpt_xfer(port,ep,nullptr,0,false);
   }
   bool data() {
@@ -113,6 +114,7 @@ struct Core {
     control.armed = uint16_t(std::min(size_t(control.capacity-control.transferred),PacketBytes));
     const bool input = control.request.bmRequestType & 128;
     if (input && control.armed) memcpy(packet,control.buffer+control.transferred,control.armed);
+    if (input) espusb_controller_ep0_in_last(port,control.armed < PacketBytes || control.transferred+control.armed == control.request.wLength);
     control.phase = Control::Phase::Data;
     return espusb_device_edpt_xfer(port,input ? 128 : 0,control.armed ? packet : nullptr,control.armed,false);
   }

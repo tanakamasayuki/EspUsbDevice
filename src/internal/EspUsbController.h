@@ -79,6 +79,9 @@ bool espusb_controller_edpt_open(uint8_t port, const EspUsbEndpointDescriptor *)
 // Return only after non-control DMA and endpoint IRQ state are quiescent.
 void espusb_controller_edpt_close_all(uint8_t port);
 bool espusb_controller_edpt_xfer(uint8_t port, uint8_t address, uint8_t *, uint32_t bytes, bool inIsr);
+// The next EP0 IN packet is the last of its stage (data or status): it counts
+// as complete although the host's ACK never arrives.
+void espusb_controller_ep0_in_last(uint8_t port, bool last);
 bool espusb_controller_edpt_abort_supported(void);
 bool espusb_controller_edpt_abort(uint8_t port, uint8_t address);
 void espusb_controller_edpt_stall(uint8_t port, uint8_t address);

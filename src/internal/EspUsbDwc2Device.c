@@ -41,6 +41,10 @@ typedef struct {
 
   // SOF enabling flag - required for SOF to not get disabled in ISR when SOF was enabled by
   bool sof_en;
+
+  // EP0 IN: the armed packet is the last of its stage, and its completion was
+  // reported (once: by the transfer complete or by the missing ACK)
+  bool ep0_in_last, ep0_in_reported;
 } EspUsbDwc2ControllerState;
 
 // EspUsb owns this storage for exactly one active controller. Transfer records
@@ -302,9 +306,13 @@ static void edpt_disable(uint8_t rhport, uint8_t ep_addr, bool stall) {
     if (!edpt_is_enabled(dep)) {
       dep->diepctl |= DIEPCTL_SNAK | stall_mask;
     } else {
-      // Stop transmitting packets and NAK IN xfers.
-      dep->diepctl |= DIEPCTL_SNAK;
-      while ((dep->diepint & DIEPINT_INEPNE) == 0) {}
+      // Stop transmitting packets and NAK IN xfers. A SETUP has the core NAK
+      // EP0 IN by itself: its interrupt bit may have been cleared with others
+      // already, and does not come again for a NAK in effect.
+      if (!(EspUsbDwc2Depctl){.value = dep->diepctl}.nak_status) {
+        dep->diepctl |= DIEPCTL_SNAK;
+        while ((dep->diepint & DIEPINT_INEPNE) == 0) {}
+      }
 
       // Disable the endpoint.
       dep->diepctl |= DIEPCTL_EPDIS | stall_mask;
@@ -360,6 +368,7 @@ static void edpt_schedule_packets(uint8_t rhport, const uint8_t epnum, const uin
   if (epnum == 0) {
     total_bytes = espusb_min_u16(runtime->controller.ep0_pending[dir], ESPUSB_CONTROL_PACKET_BYTES);
     runtime->controller.ep0_pending[dir] -= total_bytes;
+    if (dir == ESPUSB_DIR_IN) runtime->controller.ep0_in_reported = false;
     num_packets = 1;
   } else {
     total_bytes = xfer->total_len;
@@ -677,6 +686,13 @@ bool espusb_controller_edpt_xfer(uint8_t rhport, uint8_t ep_addr, uint8_t* buffe
   return ret;
 }
 
+void espusb_controller_ep0_in_last(uint8_t rhport, bool last) {
+  (void) rhport;
+  espusb_controller_lock(false);
+  runtime->controller.ep0_in_last = last;
+  espusb_controller_unlock(false);
+}
+
 void espusb_controller_edpt_stall(uint8_t rhport, uint8_t ep_addr) {
   EspUsbDwc2Registers* dwc2 = espusb_dwc2_registers(rhport);
   espusb_controller_lock(false);
@@ -912,6 +928,26 @@ static void handle_epout_dma(uint8_t rhport, uint8_t epnum, EspUsbDwc2Doepint do
 
 static void handle_epin_dma(uint8_t rhport, uint8_t epnum, EspUsbDwc2Diepint diepint_bm) {
   EspUsbDwc2Transfer* xfer = selected_transfer(epnum, ESPUSB_DIR_IN);
+
+  if (epnum == 0) {
+    // The host's ACK of an EP0 IN packet did not arrive. Either the host has
+    // not got the packet, and asks for it again: it stays armed, the core
+    // sends it again. Or only the ACK was lost, and the host goes on: after
+    // the last packet of a data stage to the status stage, after a status
+    // stage to the next request (USB 2.0 8.5.3.3). No transfer complete comes
+    // then, and with EP0 OUT not armed the next SETUP would stay at the head
+    // of the shared RX FIFO and hold up every OUT endpoint. So the last packet
+    // counts as complete here; the next SETUP takes back one still armed.
+    const bool complete = diepint_bm.xfer_complete;
+    if (!complete && !(diepint_bm.timeout && runtime->controller.ep0_in_last)) return;
+    if (runtime->controller.ep0_in_reported) return; // sent again and ACKed
+    if (runtime->controller.ep0_pending[ESPUSB_DIR_IN] == 0) runtime->controller.ep0_in_reported = true;
+    else if (!complete) return;
+    if (!complete) {
+      espusb_controller_event_xfer_complete(rhport, ESPUSB_DIR_IN_MASK, xfer->total_len, ESPUSB_TRANSFER_SUCCESS, true);
+      return;
+    }
+  }
 
   if (diepint_bm.xfer_complete) {
     if (epnum != 0) {
