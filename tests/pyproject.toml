@@ -4,9 +4,13 @@ version = "0.1.0"
 requires-python = ">=3.10"
 dependencies = [
     "pytest>=8",
-    "pytest-embedded-arduino-cli>=1.12.0",
+    "pytest-embedded-arduino-cli>=1.14.0",
     "pytest-embedded-serial>=2.0",
     "pyusb>=1.2",
+    # OEP bench boards (oep:// ports): the plugin takes the probe lock, and
+    # the CH32RV plugin flashes CH32 boards through the probe.
+    "oep-client-python[pytest]==0.0.68",
+    "pytest-embedded-arduino-cli-ch32rv==0.0.10",
 ]
 
 [tool.pytest.ini_options]
