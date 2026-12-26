@@ -75,6 +75,8 @@ void completedIso(usb_transfer_t *t) {
       }
     } else if(index==1)sent+=p.actual_num_bytes;
     else {
+      // Until the device has armed its first feedback, it answers with an empty packet.
+      if(!p.actual_num_bytes && !feedbacks)continue;
       // UAC2 feedback: samples per microframe on HS, per frame on FS.
       uint32_t value=0;memcpy(&value,d,FEEDBACK_BYTES);
       if(p.actual_num_bytes!=FEEDBACK_BYTES || value!=uint32_t((uint64_t(rate)<<FEEDBACK_SHIFT)/PER_SECOND))++bad;
