@@ -36,16 +36,17 @@ typedef struct {
   uint16_t ep0_pending[2];  // Indexed by native OUT/IN direction
   uint16_t dfifo_top;      // top free location in DFIFO in words
 
-  // Number of IN endpoints active
-  uint8_t allocated_epin_count;
+  // Written under the controller lock only, so they share a byte: EP0-only
+  // storage stays within one cache line.
+  uint8_t allocated_epin_count : 6; // Number of IN endpoints active
+  // EP0 IN: the armed packet is the last of its stage, and its completion was
+  // reported (once: by the transfer complete or by the missing ACK)
+  uint8_t ep0_in_last : 1, ep0_in_reported : 1;
 
   // SOF enabling flag - required for SOF to not get disabled in ISR when SOF was enabled by
   bool sof_en;
-
-  // EP0 IN: the armed packet is the last of its stage, and its completion was
-  // reported (once: by the transfer complete or by the missing ACK)
-  bool ep0_in_last, ep0_in_reported;
 } EspUsbDwc2ControllerState;
+_Static_assert(sizeof(EspUsbDwc2ControllerState) == 8, "controller state");
 
 // EspUsb owns this storage for exactly one active controller. Transfer records
 // are compact: OUT records followed by IN records, selected by descriptor masks.
