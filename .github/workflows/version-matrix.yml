@@ -40,8 +40,8 @@ jobs:
     outputs:
       cores: ${{ steps.list.outputs.cores }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - id: list
@@ -59,11 +59,11 @@ jobs:
       matrix:
         core: ${{ fromJSON(needs.setup.outputs.cores) }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           # Full history + tags so the script can materialise a release tag in a worktree.
           fetch-depth: 0
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - uses: arduino/setup-arduino-cli@v2
@@ -78,7 +78,7 @@ jobs:
             --core-versions "${{ matrix.core }}" \
             --json-only \
             --json "out/${{ matrix.core }}.json"
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: compat-${{ matrix.core }}
           path: out/*.json
@@ -93,14 +93,14 @@ jobs:
       cancel-in-progress: false
       queue: max
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           path: artifacts
           pattern: compat-*

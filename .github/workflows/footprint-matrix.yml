@@ -28,15 +28,15 @@ jobs:
       matrix:
         target: [esp32s3, esp32s2, esp32p4, esp32s31]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - uses: arduino/setup-arduino-cli@v2
       - name: Cache Arduino platform and tools
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             ~/.arduino15
@@ -53,13 +53,13 @@ jobs:
             --json "metrics/${{ matrix.target }}.json" \
             --artifacts-dir "build-artifacts"
       - name: Upload normalized metrics
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: footprint-metrics-${{ matrix.target }}
           path: metrics/*.json
           if-no-files-found: error
       - name: Upload maps and binaries
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: footprint-builds-${{ matrix.target }}
           path: build-artifacts/${{ matrix.target }}/
@@ -76,14 +76,14 @@ jobs:
       cancel-in-progress: false
       queue: max
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
           fetch-depth: 0
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           path: footprint-input
           pattern: footprint-metrics-*
