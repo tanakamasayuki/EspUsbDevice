@@ -1021,6 +1021,13 @@ static void handle_incomplete_iso_in(uint8_t rhport) {
     if (depctl.enable && depctl.type == DEPCTL_EPTYPE_ISOCHRONOUS && depctl.dpid_iso_odd == odd_now) {
       EspUsbDwc2Transfer *xfer = selected_transfer(epnum, ESPUSB_DIR_IN);
       if (!xfer) continue;
+      // At high speed this interrupt comes up to 25 us before the microframe
+      // ends, and nearly every microframe while a feedback endpoint waits for
+      // its interval. Handled late, it finds a packet that is due just now and
+      // not missed; arming that one again sends other memory in its place. An
+      // endpoint polled every microframe needs no new arm: a packet really
+      // missed goes out in the next microframe of the same parity.
+      if (dsts.enum_speed == DCFG_SPEED_HIGH && xfer->interval == 1) continue;
       if (xfer->iso_retry > 0) {
         xfer->iso_retry--;
         // Restart ISO transfe: re-write TSIZ and CTL

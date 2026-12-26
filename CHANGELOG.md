@@ -11,6 +11,14 @@
   status stage を準備せず、次の SETUP がすべての OUT endpoint を止めていました。
   status の IN の ACK が失われると、割込み watchdog で chip が reset することも
   ありました。その packet を送れたものとして、request を続けるようにしました。
+- (EN) At high speed, isochronous IN (Audio capture) could send packets with
+  wrong contents and lose the data meant for them, mostly with UAC2 playback
+  and capture running together. A packet about to go out was taken for a
+  missed one and armed again.
+- (JA) HS の isochronous の IN（Audio の capture）で、違う中身の packet を送り、
+  本来の data が抜けることがありました。主に UAC2 の playback と capture を
+  同時に使うときに起きます。これから送る packet を、送り損ねたものと誤って判定し、
+  準備し直していました。
 
 ## 3.4.2
 - (EN) CCID: Escape is now message type 0x6B, as in CCID 1.1 §6.1 (was 0x6E,
