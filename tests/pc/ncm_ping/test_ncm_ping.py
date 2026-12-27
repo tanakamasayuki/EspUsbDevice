@@ -43,14 +43,17 @@ def address(interface):
     return m.group(1) if m else None
 
 
-def wait_address(interface, timeout=40.0):
+def wait_address(timeout=40.0):
+    """(interface, address); udev renames usb0 just after it appears, so the
+    name is looked up again each time."""
     end = time.monotonic() + timeout
     while time.monotonic() < end:
-        ip = address(interface)
+        interface = find_interface(timeout=1.0)
+        ip = address(interface) if interface else None
         if ip and ip.startswith(PREFIX):
-            return ip
+            return interface, ip
         time.sleep(0.2)
-    return None
+    return None, None
 
 
 def stats(dut):
@@ -72,10 +75,9 @@ def test_ncm_ping(dut):
     dut.write("start")
     dut.expect_exact("STARTED 1\r\n", timeout=10)
     try:
-        interface = find_interface()
-        assert interface, "cdc_ncm did not create a network interface"
-        ip = wait_address(interface)
-        assert ip, f"{interface} got no DHCP address from the device; device stats {stats(dut)}"
+        assert find_interface(), "cdc_ncm did not create a network interface"
+        interface, ip = wait_address()
+        assert ip, f"{find_interface(1.0)} got no DHCP address from the device; device stats {stats(dut)}"
         for size, count in ((56, 20), (1472, 10)):
             (sent, received), log = ping(interface, size, count)
             assert received == sent, f"ping -s {size}: {log}"
