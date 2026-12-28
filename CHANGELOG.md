@@ -1,6 +1,8 @@
 # Changelog / 変更履歴
 
 ## Unreleased
+
+## 3.4.3
 - (EN) All USB traffic could stop when the host's ACK of the last packet of an
   EP0 IN stage was lost on the wire: the device never armed
   the status stage, the next SETUP blocked every OUT endpoint, and a lost ACK
